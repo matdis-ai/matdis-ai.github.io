@@ -19,7 +19,7 @@ header.isi{padding-top:24px;padding-bottom:0}
 .ilustrasi{grid-column:2;grid-row:1;align-self:start;width:100%;display:block;position:relative;z-index:1}
 .kepala::after{content:"";grid-column:2;grid-row:1;align-self:stretch;justify-self:start;
   width:var(--tebal);background:var(--oranye);
-  margin:calc(var(--lebar-ilus) * .45) 0 0 calc(var(--lebar-ilus) * var(--keluar) - var(--tebal) / 2)}
+  margin:calc(var(--lebar-ilus) * .79) 0 0 calc(var(--lebar-ilus) * var(--keluar) - var(--tebal) / 2)}
 .bilah{grid-column:1 / -1;grid-row:2;height:var(--lengkung);margin:0 0 14px;
   width:calc(100% - var(--lebar-ilus) * (1 - var(--keluar)) + var(--tebal) / 2);
   border-right:var(--tebal) solid var(--oranye);border-bottom:var(--tebal) solid var(--oranye);
