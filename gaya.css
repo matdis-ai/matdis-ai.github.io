@@ -71,6 +71,7 @@ ul.bab .no{font-weight:800;color:var(--oranye);min-width:3.4em}
   padding:11px 0;border-bottom:1px solid var(--garis)}
 .baris:last-child{border-bottom:0}
 .baris code{font-size:.84rem;word-break:break-all;color:var(--teal)}
+.baris .nama{font-weight:600;color:var(--teal)}
 @media (min-width:720px){.baris code{font-size:.92rem}}
 .aksi{display:flex;flex-wrap:wrap;gap:8px}
 .aksi a{display:inline-block;white-space:nowrap;font-weight:700;font-size:.85rem;line-height:1.2;
