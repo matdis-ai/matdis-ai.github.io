@@ -98,6 +98,32 @@ footer.isi{color:var(--abu);font-size:.85rem;padding-top:48px;padding-bottom:36p
 
 /* ---- Bagian interaktif: lab, Uji AI, kuis ---- */
 [hidden]{display:none!important}
+/* Kartu ajakan di halaman bab -> babN/coba/ */
+.ajak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;
+  background:var(--teal);color:#fff;border-radius:14px;padding:18px 20px;margin:6px 0 8px;
+  position:relative;overflow:hidden}
+.ajak::before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
+  border:10px solid var(--oranye);opacity:.35}
+.ajak > div{position:relative;flex:1 1 300px}
+.ajak .label{color:var(--amber);margin-bottom:2px}
+.ajak-judul{font-size:1.3rem;font-weight:800;margin:0 0 4px;line-height:1.25}
+.ajak p{margin:0 0 6px}
+.ajak-isi{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.ajak-isi li{font-size:.8rem;font-weight:700;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 11px}
+.tombol.ajak-tombol{position:relative;background:var(--oranye);color:#fff;font-size:1.02rem;padding:12px 24px;margin:0;
+  box-shadow:0 3px 0 #B85F00}
+.tombol.ajak-tombol:hover{background:#fff;color:var(--teal)}
+@media (max-width:719px){.tombol.ajak-tombol{width:100%}}
+/* Halaman coba/ */
+.sub-coba{display:inline-block;margin:12px 0 0;background:var(--oranye);color:#fff;font-weight:800;
+  font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 14px}
+.pengantar-coba{margin:4px 0 10px}
+.pintas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;position:sticky;top:0;z-index:5;
+  background:var(--krem);padding:8px 0}
+.pintas a{font-weight:700;font-size:.9rem;color:var(--teal);text-decoration:none;border:1.5px solid var(--teal);
+  border-radius:99px;padding:5px 15px;background:#fff}
+.pintas a:hover{background:var(--teal);color:#fff}
+h2[id]{scroll-margin-top:60px}
 h3{color:var(--teal);font-size:1.05rem;margin:26px 0 6px;font-weight:800}
 .lab,.ujiai,.kuis{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin:12px 0 18px}
 .lab-langkah{font-weight:700;color:var(--teal);margin:14px 0 8px}
