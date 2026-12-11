@@ -1,0 +1,14 @@
+# Library yang dipakai di contoh kode buku
+sympy
+numpy
+pandas
+scipy
+networkx
+matplotlib
+binarytree
+setuptools<81  # binarytree masih memakai pkg_resources
+# Alat kerja penulis
+pytest
+jupyterlab
+python-docx   # template gaya worksheet
+segno         # QR materi pendamping (scripts/buat_qr.py)
