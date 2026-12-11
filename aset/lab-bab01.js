@@ -52,7 +52,7 @@
       ".b1-bit span{display:inline-block;width:1.15em;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;border-radius:3px;background:#F3ECE2;color:var(--abu)}" +
       ".b1-bit span.satu{background:var(--oranye);color:#fff;font-weight:700}" +
       ".b1-saklar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:420px;margin:6px 0}" +
-      ".b1-saklar button{font:inherit;font-weight:800;font-size:1.2rem;padding:8px 0;border-radius:8px;cursor:pointer;border:1.5px solid var(--teal);background:#fff;color:var(--teal)}" +
+      ".b1-saklar button{width:100%;font:inherit;font-weight:800;font-size:1.2rem;padding:8px 0;border-radius:8px;cursor:pointer;border:1.5px solid var(--teal);background:#fff;color:var(--teal)}" +
       ".b1-saklar button[aria-pressed=true]{background:var(--oranye);border-color:#B85F00;color:#fff}" +
       ".b1-saklar small{display:block;text-align:center;font-size:.72rem;color:var(--abu)}" +
       ".b1-angka{font-size:1.15rem;font-weight:800;color:var(--teal);margin:6px 0}" +

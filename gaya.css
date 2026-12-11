@@ -126,6 +126,17 @@ footer.isi{color:var(--abu);font-size:.85rem;padding-top:48px;padding-bottom:36p
 h2[id]{scroll-margin-top:60px}
 h3{color:var(--teal);font-size:1.05rem;margin:26px 0 6px;font-weight:800}
 .lab,.ujiai,.kuis{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin:12px 0 18px}
+/* Satu lab = satu kartu (judul, pengantar, isi); tiap langkah bernomor = panel sendiri */
+.lab-blok{background:var(--kartu);border:1px solid var(--garis);border-top:5px solid var(--oranye);border-radius:14px;
+  padding:14px 16px 6px;margin:18px 0 26px;box-shadow:0 2px 0 rgba(0,64,69,.05)}
+.lab-blok > .label{margin:0 0 2px;color:var(--oranye)}
+.lab-blok > h3.judul-lab{margin:0 0 4px;font-size:1.15rem}
+.lab-pengantar{margin:0 0 10px}
+.lab-blok .lab{background:none;border:0;border-radius:0;padding:0;margin:0}
+.lab-kartu{background:#FFFBF5;border:1px solid var(--garis);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.lab-kartu > .lab-langkah:first-child{margin-top:0}
+.lab-kartu > :last-child{margin-bottom:0}
+@media (max-width:719px){.lab-blok{padding:12px 12px 4px}.lab-kartu{padding:10px 10px}}
 .lab-langkah{font-weight:700;color:var(--teal);margin:14px 0 8px}
 .lab-langkah:first-child{margin-top:0}
 .lab-pilih{display:flex;flex-wrap:wrap;gap:8px}
@@ -203,3 +214,52 @@ button.tautan{background:none;border:0;padding:0;color:var(--teal);font-weight:7
 .teks-soal{font-weight:600}
 .skor{font-weight:800;color:var(--teal);margin:14px 0 8px}
 .katex{font-size:1.05em}
+
+/* ---- Progres belajar (progres.js, localStorage) ---- */
+ul.bab li a{align-items:center}
+ul.bab .nama-bab{flex:1}
+.progres-bab{flex:none;font-size:.75rem;font-weight:800;color:var(--teal);background:#E3F0EE;border-radius:99px;
+  padding:2px 10px;font-variant-numeric:tabular-nums}
+.progres-bab.tuntas{background:#2E7D32;color:#fff}
+.progres-hapus-semua-baris{font-size:.85rem;color:var(--abu);margin:6px 0 0}
+.progres{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;margin:14px 0 4px}
+.progres summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px;cursor:pointer;list-style:none}
+.progres summary::-webkit-details-marker{display:none}
+.progres summary::after{content:"";width:8px;height:8px;border-right:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);
+  transform:rotate(45deg);margin:-4px 2px 0 auto;transition:transform .15s}
+.progres[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.progres-judul{font-weight:800;color:var(--teal)}
+.progres-angka{font-size:.88rem;color:var(--abu);font-variant-numeric:tabular-nums}
+.progres-batang{flex:0 0 100%;order:5;height:7px;border-radius:9px;background:#EFE6D8;overflow:hidden}
+.progres-batang span{display:block;height:100%;width:0;background:var(--oranye);border-radius:9px;transition:width .3s}
+.progres.tuntas .progres-batang span{background:#2E7D32}
+.progres-daftar{list-style:none;margin:0;padding:0 16px}
+.progres-daftar li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--garis)}
+.progres-daftar label{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.progres-daftar input{accent-color:#2E7D32;width:18px;height:18px;flex:none;transform:translateY(3px)}
+.progres-daftar input:checked + span{color:var(--abu)}
+.progres-info{font-size:.85rem;color:var(--teal-2)}
+.progres-coba{flex:none;font-weight:700;font-size:.82rem;color:var(--teal);text-decoration:none;border:1.5px solid var(--teal);
+  border-radius:99px;padding:2px 12px}
+.progres-coba:hover{background:var(--teal);color:#fff}
+.progres-catatan{font-size:.82rem;color:var(--abu);margin:0;padding:8px 16px 12px;border-top:1px solid var(--garis)}
+
+/* ---- Glosarium ---- */
+.glosarium-alat{position:sticky;top:0;z-index:5;background:var(--krem);padding:8px 0 4px}
+.glosarium-alat input{width:100%;font:inherit;padding:10px 14px;border:1.5px solid var(--teal);border-radius:10px;
+  background:#fff;color:var(--tinta);margin:0 0 10px}
+.glosarium-alat input:focus{outline:3px solid var(--amber);outline-offset:1px}
+.glosarium-alat .lab-pilih{gap:6px}
+.glosarium-alat .lab-pilih button{padding:4px 12px;font-size:.82rem}
+.glosarium-info{font-size:.85rem;color:var(--abu);margin:8px 0 0}
+.huruf h2{scroll-margin-top:150px}
+.huruf dl{margin:0;background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:2px 16px}
+.istilah{padding:11px 0;border-bottom:1px solid var(--garis);scroll-margin-top:160px}
+.istilah:last-child{border-bottom:0}
+.istilah:target{background:#FFF1DE;margin:0 -16px;padding:11px 16px}
+.istilah dt{font-weight:800;color:var(--teal)}
+.istilah .inggris{font-weight:400;font-style:italic;color:var(--abu);margin-left:4px}
+.istilah dd{margin:2px 0 0}
+.istilah .asal{display:inline-block;font-size:.78rem;font-weight:700;color:var(--teal-2);text-decoration:none;
+  background:#E3F0EE;border-radius:99px;padding:1px 9px;margin-left:2px;white-space:nowrap}
+.istilah .asal:hover{background:var(--teal);color:#fff}

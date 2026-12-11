@@ -13,6 +13,10 @@
     anak.forEach(function (a) { wadah.appendChild(a); });
   }
 
+  function kabari(nama, detail) {  // untuk progres.js
+    document.dispatchEvent(new CustomEvent("matdis:" + nama, { detail: detail }));
+  }
+
   function siapkan(soal) {        // kembalikan soal ke keadaan awal
     soal.classList.remove("terjawab", "tuntas");
     soal.querySelectorAll(".pilihan").forEach(function (p) {
@@ -39,6 +43,7 @@
         skor.textContent = "Selesai! Benar " + benar + " dari " + semua.length + " soal." +
           (benar === semua.length ? " Sempurna." : " Baca umpan balik pada soal yang keliru, lalu coba lagi.");
         ulang.hidden = false;
+        kabari("kuis", { benar: benar, total: semua.length });
       }
     }
     semua.forEach(function (soal) {
@@ -82,6 +87,8 @@
           soal.classList.add("tuntas");
           soal.querySelectorAll(".pilihan button").forEach(function (b) { b.disabled = true; });
           buka();
+          kabari("ujiai", { kode: soal.getAttribute("data-kode"),
+                            total: document.querySelectorAll(".ujiai").length });
         } else {
           p.classList.add("salah");
           p.querySelector("button").disabled = true;
@@ -94,7 +101,26 @@
     siapkan(soal);
   }
 
+  /* Lab: setiap langkah (.lab-langkah anak langsung) beserta isi sesudahnya
+     dibungkus menjadi panel .lab-kartu. Lab sudah terpasang lebih dulu
+     (skrip lab dimuat sebelum skrip ini); simpul dipindah, bukan disalin,
+     sehingga event dan rujukan di skrip lab tetap berlaku. */
+  function kartuLangkah(lab) {
+    var anak = [].slice.call(lab.children);
+    if (!anak.some(function (a) { return a.classList.contains("lab-langkah"); })) return;
+    var kartu = null;
+    anak.forEach(function (a) {
+      if (a.classList.contains("lab-langkah") || !kartu) {
+        kartu = document.createElement("div");
+        kartu.className = "lab-kartu";
+        lab.insertBefore(kartu, a);
+      }
+      kartu.appendChild(a);
+    });
+  }
+
   function mulai() {
+    document.querySelectorAll("[data-lab]").forEach(kartuLangkah);
     document.documentElement.classList.add("ada-js");
     document.querySelectorAll(".kuis").forEach(kuis);
     document.querySelectorAll(".ujiai").forEach(ujiAI);
